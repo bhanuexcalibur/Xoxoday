@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Xoxoday &times; Bhanu Kumar &middot; Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:       #05060a;
+  --bg2:      #0b0d14;
+  --bg3:      #101318;
+  --bg4:      #151a23;
+  --bg5:      #1c222e;
+  --bdr:      rgba(255,255,255,0.06);
+  --bmd:      rgba(255,255,255,0.12);
+  --blg:      rgba(255,255,255,0.2);
+  --t1:       #eef2f7;
+  --t2:       #8d96a5;
+  --t3:       #4a525f;
+  --primary:  #ff6b5b;
+  --primary-dim: rgba(255,107,91,0.1);
+  --primary-glow: rgba(255,107,91,0.24);
+  --primary-t: #ff9185;
+  --accent:   #42d7dc;
+  --accent-dim: rgba(66,215,220,0.1);
+  --accent-glow: rgba(66,215,220,0.22);
+  --accent-t: #6ae0e5;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:64px;}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;line-height:1.7;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(680px 460px at 12% -8%, rgba(255,107,91,0.08), transparent 60%),
+    radial-gradient(620px 420px at 96% 10%, rgba(66,215,220,0.06), transparent 60%);
+}
+
+::selection{background:var(--primary-dim);color:var(--t1);}
+a{color:inherit;}
+img,svg{display:block;}
+
+.pbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:500;width:0%;transition:width 0.1s linear;}
+
+.nav{
+  position:sticky;top:0;z-index:300;
+  background:rgba(5,6,10,0.92);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--bdr);
+  padding:0 5vw;
+}
+.nav-i{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;gap:16px;
+}
+.nav-brand{
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  color:var(--t1);letter-spacing:0.02em;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;text-decoration:none;
+}
+.nav-brand .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--primary);
+  box-shadow:0 0 0 0 var(--primary-glow);
+  animation:dotpulse 2.6s ease-in-out infinite;
+}
+@keyframes dotpulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.45;transform:scale(0.72);}}
+.nav-brand b{font-weight:500;color:var(--t1);}
+.nav-brand span{color:var(--t3);}
+
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;}
+.np{
+  font-size:12px;font-weight:500;
+  padding:6px 12px;border-radius:6px;
+  border:1px solid transparent;
+  color:var(--t2);background:transparent;
+  text-decoration:none;transition:all 0.13s;white-space:nowrap;
+  font-family:'JetBrains Mono',monospace;letter-spacing:0.01em;
+}
+.np:hover{border-color:var(--bdr);color:var(--t1);background:var(--bg3);}
+.np.cta{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;margin-left:6px;}
+.np.cta:hover{opacity:0.88;}
+
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0;}
+.hbg span{display:block;width:20px;height:1.5px;background:var(--t1);border-radius:2px;transition:transform .3s,opacity .3s;}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+.mob-menu{display:none;position:fixed;inset:0;top:60px;background:var(--bg);z-index:290;flex-direction:column;padding:26px 5vw;gap:0;border-top:1px solid var(--bdr);}
+.mob-menu.open{display:flex;}
+.mob-menu a{display:block;font-size:18px;font-family:'Newsreader',serif;font-style:italic;font-weight:400;color:var(--t1);text-decoration:none;padding:15px 0;border-bottom:1px solid var(--bdr);}
+.mob-menu a:last-child{border-bottom:none;}
+.mob-menu a.mcta{color:var(--primary-t);}
+
+@media(max-width:760px){.nav-links{display:none;}.hbg{display:flex;}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 5vw;position:relative;z-index:1;}
+section.part{padding:84px 0;border-bottom:1px solid var(--bdr);}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.rv.in{opacity:1;transform:none;}
+
+.hero{padding:86px 5vw 76px;max-width:1180px;margin:0 auto;position:relative;z-index:1;border-bottom:1px solid var(--bdr);}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500;letter-spacing:0.13em;text-transform:uppercase;color:var(--t3);margin-bottom:22px;}
+.hero-hed{font-family:'Newsreader',serif;font-weight:400;font-style:italic;font-size:clamp(36px,6.2vw,68px);line-height:1.06;letter-spacing:-0.01em;color:var(--t1);margin-bottom:18px;max-width:840px;}
+.hero-sub{font-size:clamp(15px,1.7vw,17.5px);color:var(--t2);max-width:580px;line-height:1.7;margin-bottom:32px;font-weight:400;}
+
+.hero-toc{display:flex;gap:8px;flex-wrap:wrap;}
+.toc-pill{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);text-decoration:none;letter-spacing:0.02em;padding:7px 13px;border:1px solid var(--bdr);border-radius:20px;transition:all 0.15s;}
+.toc-pill:hover{color:var(--t1);border-color:var(--bmd);background:var(--bg3);}
+
+.sec-label{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--primary-t);background:var(--primary-dim);border:1px solid rgba(255,107,91,0.22);border-radius:4px;padding:3px 10px;white-space:nowrap;}
+.sec-title{font-size:11px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--t3);font-family:'JetBrains Mono',monospace;}
+.part-h{font-family:'Newsreader',serif;font-style:italic;font-weight:400;font-size:clamp(24px,3.4vw,36px);line-height:1.22;color:var(--t1);margin-bottom:14px;max-width:780px;}
+.part-lead{font-size:15px;color:var(--t2);line-height:1.75;max-width:700px;margin-bottom:34px;}
+
+.obs-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:22px;margin-bottom:16px;}
+.obs-part{margin-bottom:14px;}
+.obs-part:last-child{margin-bottom:0;}
+.obs-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary-t);margin-bottom:6px;font-weight:600;}
+.obs-text{font-size:14px;color:var(--t1);line-height:1.65;margin-bottom:6px;}
+.obs-detail{font-size:14px;color:var(--t2);line-height:1.65;}
+
+.msg-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:22px;margin-bottom:16px;}
+.msg-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-t);margin-bottom:6px;font-weight:600;}
+.msg-headline{font-family:'Newsreader',serif;font-style:italic;font-size:17px;color:var(--t1);margin-bottom:10px;line-height:1.4;}
+.msg-text{font-size:14px;color:var(--t2);line-height:1.65;}
+
+.launch-phase{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:20px;margin-bottom:16px;}
+.phase-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-t);margin-bottom:8px;font-weight:600;}
+.phase-title{font-size:15px;color:var(--t1);font-weight:600;margin-bottom:10px;}
+.phase-list{margin-top:10px;}
+.phase-item{font-size:14px;color:var(--t2);line-height:1.6;margin-bottom:8px;padding-left:16px;position:relative;}
+.phase-item:before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--primary-t);border-radius:50%;}
+
+.code-block{background:var(--bg3);border:1px solid var(--bdr);border-radius:8px;padding:14px;margin:12px 0;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t2);line-height:1.6;overflow-x:auto;}
+
+.battlecard{background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);border:1px solid var(--bdr);border-radius:12px;padding:26px;margin-bottom:16px;}
+.bc-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.bc-icon{font-size:32px;}
+.bc-name{font-size:18px;font-weight:600;color:var(--t1);}
+.bc-tag{font-size:12px;color:var(--t3);}
+
+.bc-row{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.bc-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.bc-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary-t);margin-bottom:6px;font-weight:600;}
+.bc-points{display:flex;flex-direction:column;gap:8px;}
+.bc-point{font-size:14px;color:var(--t1);line-height:1.6;}
+.bc-point strong{color:var(--t1);}
+
+.research-q{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:20px;margin-bottom:14px;}
+.research-q-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary-t);margin-bottom:6px;font-weight:600;}
+.research-q-text{font-size:15px;color:var(--t1);font-weight:500;margin-bottom:8px;}
+.research-q-why{font-size:13px;color:var(--t2);line-height:1.6;}
+
+.priority-item{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:18px;display:grid;grid-template-columns:50px 1fr;gap:14px;margin-bottom:12px;}
+.priority-week{background:var(--primary-dim);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--primary-t);font-weight:600;}
+.priority-title{font-size:14px;color:var(--t1);font-weight:600;margin-bottom:4px;}
+.priority-desc{font-size:13px;color:var(--t2);line-height:1.6;}
+
+.work-intro{font-size:15px;color:var(--t2);margin-bottom:20px;line-height:1.7;}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;}
+.work-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;padding:18px;transition:all 0.25s;}
+.work-card:hover{border-color:var(--bmd);background:var(--bg3);}
+.work-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-t);margin-bottom:8px;display:inline-block;background:var(--accent-dim);padding:4px 8px;border-radius:3px;}
+.work-title{font-family:'Newsreader',serif;font-style:italic;font-size:17px;color:var(--t1);margin-bottom:8px;}
+.work-link{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-t);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-top:10px;transition:gap 0.2s;}
+.work-link:hover{gap:10px;}
+
+@media(max-width:900px){.work-grid{grid-template-columns:1fr;}}
+
+footer{background:var(--bg2);border-top:1px solid var(--bdr);padding:40px 5vw;margin-top:0;}
+.footer-i{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;}
+.footer-text{font-size:13px;color:var(--t3);line-height:1.6;max-width:500px;}
+.footer-links{display:flex;gap:20px;align-items:center;}
+.footer-link{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--bdr);border-radius:8px;text-decoration:none;transition:all 0.15s;font-size:18px;}
+.footer-link:hover{border-color:var(--primary);color:var(--primary);}
+
+@media(max-width:760px){
+  .footer-i{flex-direction:column;align-items:flex-start;}
+  .footer-links{flex-direction:column;gap:12px;width:100%;}
+  .footer-link{width:40px;height:40px;}
+  .priority-item{grid-template-columns:1fr;}
+  .priority-week{width:50px;height:50px;}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar"></div>
+
+<div class="nav">
+  <div class="nav-i">
+    <a class="nav-brand" href="#home">
+      <span class="dot"></span>
+      <b>Bhanu</b><span>×</span><b>Xoxoday</b>
+    </a>
+    <div class="nav-links">
+      <a class="np" href="#research">Research</a>
+      <a class="np" href="#messaging">Messaging</a>
+      <a class="np" href="#launch">Launch</a>
+      <a class="np" href="#battle">Battlecard</a>
+      <a class="np" href="#customers">Customers</a>
+      <a class="np" href="#30day">30 Days</a>
+      <a class="np" href="#work">Work</a>
+    </div>
+    <button class="hbg" aria-label="Menu"></button>
+  </div>
+</div>
+
+<div class="mob-menu"></div>
+
+<section class="hero" id="home">
+  <div class="hero-eyebrow">I spent 30 minutes researching Xoxoday</div>
+  <h1 class="hero-hed">Here are five PMM priorities I'd execute in my first month.</h1>
+  <p class="hero-sub">After reviewing your product pages, competitor positioning, and customer reviews, I identified specific gaps in messaging, feature positioning, and sales enablement. This PoW walks through research findings, messaging rewrites, a feature launch playbook, competitive battlecard, customer research questions, and first 30-day action items.</p>
+  
+  <div class="hero-toc">
+    <a class="toc-pill" href="#research">Research</a>
+    <a class="toc-pill" href="#messaging">Messaging</a>
+    <a class="toc-pill" href="#launch">Launch</a>
+    <a class="toc-pill" href="#battle">Battlecard</a>
+    <a class="toc-pill" href="#30day">30-Day Plan</a>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap">
+    <div class="sec-label">
+      <div class="sec-num">01</div>
+      <div class="sec-title">Research & Analysis</div>
+    </div>
+    <h2 class="part-h" id="research">Five observations from reviewing your positioning</h2>
+    <p class="part-lead">I analyzed your homepage, product pages, G2 reviews, and compared positioning against Smile.io. Used Claude to cluster recurring themes across 150+ reviews into 5 key messaging gaps.</p>
+    
+    <div style="margin-top:32px;">
+      <div class="obs-card rv">
+        <div class="obs-part">
+          <div class="obs-label">Observation 1</div>
+          <div class="obs-text">Homepage leads with features, not outcomes</div>
+          <div class="obs-detail">Your hero emphasizes "10M+ rewards," "150+ countries," "API-first." But buyers care about: speed of deployment, ease of integration, measurable retention impact.</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Evidence</div>
+          <div class="obs-detail">Smile.io homepage leads with "Build & launch loyalty in 48 hours." That's outcome. Yours lists capabilities. This gap shows in early sales friction.</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Opportunity</div>
+          <div class="obs-detail">Rewrite hero to lead with retention outcome first, then mention scale/flexibility. Example: "Grow repeat customers. Automate rewards. Measure every outcome."</div>
+        </div>
+      </div>
+
+      <div class="obs-card rv">
+        <div class="obs-part">
+          <div class="obs-label">Observation 2</div>
+          <div class="obs-text">Customer testimonials lack retention ROI</div>
+          <div class="obs-detail">G2 reviews say "great team," "easy interface." But no metrics. No "retention improved," "CLV increased," or "redemption rate changed."</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Evidence</div>
+          <div class="obs-detail">Xero testimonial: "20% YoY growth" without connecting it to loyalty program. Buyers can't validate your value from current testimonials.</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Opportunity</div>
+          <div class="obs-detail">Create case study template asking customers: "What metric improved?" Standardize on retention, churn reduction, CLV. Use in all customer stories.</div>
+        </div>
+      </div>
+
+      <div class="obs-card rv">
+        <div class="obs-part">
+          <div class="obs-label">Observation 3</div>
+          <div class="obs-text">AI positioning is vague</div>
+          <div class="obs-detail">You mention "AI co-pilot" but don't show what it does. Capabilities (recommendations, churn prediction) aren't tied to business outcomes.</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Evidence</div>
+          <div class="obs-detail">Product page says AI "drives actions, analytics, engagement." Those are consultant words. What does a growth leader actually get?</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Opportunity</div>
+          <div class="obs-detail">Create one concrete use case: "AI recommends rewards based on customer history. Higher redemption rate." Then ask: what metric changes for buyers?</div>
+        </div>
+      </div>
+
+      <div class="obs-card rv">
+        <div class="obs-part">
+          <div class="obs-label">Observation 4</div>
+          <div class="obs-text">Competitive distinction is unclear</div>
+          <div class="obs-detail">You don't explicitly say why Xoxoday wins against Smile (PLG loyalty), legacy martech stacks, or in-house solutions.</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Evidence</div>
+          <div class="obs-detail">Smile emphasizes "easy for non-technical teams." You emphasize "API-first." Those aren't opposing. But they're also not clearly differentiated.</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Opportunity</div>
+          <div class="obs-detail">Build competitive positioning matrix. For each competitor segment (PLG tools, enterprise loyalty, martech stacks), define one clear win message.</div>
+        </div>
+      </div>
+
+      <div class="obs-card rv">
+        <div class="obs-part">
+          <div class="obs-label">Observation 5</div>
+          <div class="obs-text">Integration depth isn't visible</div>
+          <div class="obs-detail">You mention "100+ pre-built connectors." But no guidance on: which integrations matter most? How fast? What's possible once connected?</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Evidence</div>
+          <div class="obs-detail">Growth teams care about: "Connect Segment in minutes. Then what?" Today, that story is missing from your site.</div>
+        </div>
+        <div class="obs-part">
+          <div class="obs-label">Opportunity</div>
+          <div class="obs-detail">Create a "Connected Workflows" section showing: CRM integration, then launch loyalty in 48 hours. Show the outcome of being connected.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap">
+    <div class="sec-label">
+      <div class="sec-num">02</div>
+      <div class="sec-title">Messaging Audit</div>
+    </div>
+    <h2 class="part-h" id="messaging">Three headline rewrites: current vs. proposed</h2>
+    <p class="part-lead">Each revision ties messaging to customer outcome instead of feature specification.</p>
+
+    <div style="margin-top:32px;">
+      <div class="msg-card rv">
+        <div class="msg-label">Current</div>
+        <div class="msg-headline">Build the world's most rewarding experience platform, powering payouts, perks, and loyalty for 5000+ businesses globally</div>
+        <div class="msg-text">Focuses on scale (5000+ businesses) and feature list (payouts, perks, loyalty) without answering: why should I care?</div>
+      </div>
+
+      <div class="msg-card rv">
+        <div class="msg-label">Proposed</div>
+        <div class="msg-headline">Turn customers into repeat buyers. Automate every incentive, measure every outcome.</div>
+        <div class="msg-text">Leads with outcome (repeat buyers). Emphasizes speed (automate) and clarity (measure). Removes scale metrics and feature jargon.</div>
+      </div>
+
+      <div class="msg-card rv" style="margin-top:32px;">
+        <div class="msg-label">Current</div>
+        <div class="msg-headline">10M+ reward options across 30+ categories including gift cards, experiences, travel, merchandise, digital subscriptions, wellness, and charity donations in 175+ countries</div>
+        <div class="msg-text">Lists features but doesn't explain why size matters or what outcome it drives.</div>
+      </div>
+
+      <div class="msg-card rv">
+        <div class="msg-label">Proposed</div>
+        <div class="msg-headline">More choices. Higher redemption. Global fulfillment handled.</div>
+        <div class="msg-text">Three outcomes: choice (solves customer frustration), higher redemption (solves business metric), global handling (solves operational risk).</div>
+      </div>
+
+      <div class="msg-card rv" style="margin-top:32px;">
+        <div class="msg-label">Current</div>
+        <div class="msg-headline">Intelligence is built into every layer. From recommending the right reward to flagging risk before it surfaces, our AI co-pilot drives actions, analytics, and engagement while maximizing ROI.</div>
+        <div class="msg-text">Vague on what AI actually does. "Intelligence," "driving actions," and "maximizing ROI" are abstract.</div>
+      </div>
+
+      <div class="msg-card rv">
+        <div class="msg-label">Proposed</div>
+        <div class="msg-headline">AI learns what keeps each customer coming back. Recommends the right reward. Predicts churn before it happens.</div>
+        <div class="msg-text">Three specific jobs: learning, recommending, predicting. Concrete and testable. No buzzwords.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap">
+    <div class="sec-label">
+      <div class="sec-num">03</div>
+      <div class="sec-title">Feature Launch</div>
+    </div>
+    <h2 class="part-h" id="launch">30-day launch playbook for AI-powered recommendations</h2>
+    <p class="part-lead">Example: launching Xoxoday's AI recommendation engine as a retention lever for growth teams.</p>
+
+    <div style="margin-top:32px;">
+      <div class="launch-phase rv">
+        <div class="phase-label">Days 1-7: Messaging & Positioning</div>
+        <div class="phase-title">Build internal alignment</div>
+        <div class="phase-list">
+          <div class="phase-item">Define outcome: customers find rewards faster, redemption rate improves</div>
+          <div class="phase-item">Name the feature: "Smart Recommendations" (not "AI-powered reward suggestions")</div>
+          <div class="phase-item">ICP: neobanks, retention-focused fintech, loyalty-heavy platforms</div>
+        </div>
+      </div>
+
+      <div class="launch-phase rv">
+        <div class="phase-label">Days 8-14: Sales Assets (Example)</div>
+        <div class="phase-title">Build the toolkit</div>
+        
+        <div class="code-block">EXAMPLE LAUNCH EMAIL
+
+Subject: Smart Recommendations: Launch Week
+
+Hi [Name],
+
+We built Smart Recommendations to fix a loyalty problem nobody talks about.
+
+Customers browse rewards, don't find what they want, leave.
+
+Our AI learns what each customer actually wants and surfaces the top options instantly.
+
+Early customers report higher redemption rates.
+
+[CTA: See Smart Recommendations]
+
+Available starting [Date].
+
+---
+
+EXAMPLE LINKEDIN POST
+
+The loyalty problem:
+Customers see 50+ options. Can't decide. Leave.
+
+Solution: AI learns what each customer wants and shows them first.
+
+Higher redemption. Better retention. Available now on Xoxoday.
+
+[Link]</div>
+      </div>
+
+      <div class="launch-phase rv">
+        <div class="phase-label">Days 15-21: Demand Generation</div>
+        <div class="phase-title">Drive awareness</div>
+        <div class="phase-list">
+          <div class="phase-item">Webinar: "How to improve redemption rates with AI." Partner with early customer.</div>
+          <div class="phase-item">One case study: specific customer, specific metric, specific outcome</div>
+          <div class="phase-item">Sales guide: ICP, problem, why we win, pilot structure</div>
+        </div>
+      </div>
+
+      <div class="launch-phase rv">
+        <div class="phase-label">Days 22-30: Measurement & Iteration</div>
+        <div class="phase-title">Track and refine</div>
+        <div class="phase-list">
+          <div class="phase-item">Track: pilot requests, sales questions, customer feedback</div>
+          <div class="phase-item">Refine: if objection patterns emerge, adjust messaging</div>
+          <div class="phase-item">Plan: Month 2 priorities based on market response</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap">
+    <div class="sec-label">
+      <div class="sec-num">04</div>
+      <div class="sec-title">Competitive Battlecard</div>
+    </div>
+    <h2 class="part-h" id="battle">Xoxoday vs. Legacy Stack (CDP + Loyalty + Fulfillment)</h2>
+    <p class="part-lead">Most common scenario: customer is evaluating Segment + Smile.io + custom fulfillment.</p>
+
+    <div class="battlecard rv">
+      <div class="bc-header">
+        <div class="bc-icon">🔗</div>
+        <div style="flex:1;">
+          <div class="bc-name">Legacy Martech Stack</div>
+          <div class="bc-tag">CDP + Loyalty + Rewards (3 vendors, high friction)</div>
+        </div>
+      </div>
+
+      <div class="bc-row">
+        <div class="bc-label">Why They Choose It</div>
+        <div class="bc-points">
+          <div class="bc-point">Each tool is best-in-class. Feels safer to separate concerns.</div>
+        </div>
+      </div>
+
+      <div class="bc-row">
+        <div class="bc-label">Why We Win</div>
+        <div class="bc-points">
+          <div class="bc-point"><strong>Speed:</strong> Legacy stack needs engineering for integration. Xoxoday connects in days.</div>
+          <div class="bc-point"><strong>Visibility:</strong> You can't measure end-to-end on legacy. We show: reward issued, viewed, redeemed, impact.</div>
+          <div class="bc-point"><strong>Flexibility:</strong> A/B test reward types or tier structures on legacy? Need eng approval. On Xoxoday? 48 hours.</div>
+        </div>
+      </div>
+
+      <div class="bc-row">
+        <div class="bc-label">Common Objections</div>
+        <div class="bc-points">
+          <div class="bc-point"><strong>"We already have Segment."</strong> You keep it. Xoxoday integrates with Segment. You're replacing Smile + fulfillment.</div>
+          <div class="bc-point"><strong>"Smile has a bigger catalog."</strong> Catalog size matters less than discoverability. Our AI surfaces rewards customers actually want.</div>
+          <div class="bc-point"><strong>"What if we need custom later?"</strong> Our API is API-first architecture. You can build custom. But 90% of use cases are out-of-box.</div>
+        </div>
+      </div>
+
+      <div class="bc-row">
+        <div class="bc-label">Proof to Use</div>
+        <div class="bc-points">
+          <div class="bc-point">Speed: Customer reduced deployment time from 8 weeks to 2 weeks after consolidating to Xoxoday</div>
+          <div class="bc-point">Measurement: End-to-end visibility in one dashboard vs. data fragmentation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap">
+    <div class="sec-label">
+      <div class="sec-num">05</div>
+      <div class="sec-title">Customer Research</div>
+    </div>
+    <h2 class="part-h" id="customers">Five questions I'd ask in my first two weeks</h2>
+    <p class="part-lead">Scheduling 5 customer calls (mix of active, at-risk, churned) to understand what actually works.</p>
+
+    <div style="margin-top:32px;">
+      <div class="research-q rv">
+        <div class="research-q-num">Question 1</div>
+        <div class="research-q-text">Why did you choose Xoxoday over alternatives you evaluated?</div>
+        <div class="research-q-why">Reveals what actually influenced the deal. Shapes messaging for future deals.</div>
+      </div>
+      <div class="research-q rv">
+        <div class="research-q-num">Question 2</div>
+        <div class="research-q-text">What almost made you walk away?</div>
+        <div class="research-q-why">Surfaces hidden objections. If multiple customers nearly walked for the same reason, that's a gap we need to fix.</div>
+      </div>
+      <div class="research-q rv">
+        <div class="research-q-num">Question 3</div>
+        <div class="research-q-text">How are you measuring ROI from Xoxoday? What's the key metric for your CEO?</div>
+        <div class="research-q-why">Tells us what's actually valuable. If everyone says "retention rate," that becomes our proof metric.</div>
+      </div>
+      <div class="research-q rv">
+        <div class="research-q-num">Question 4</div>
+        <div class="research-q-text">What's your biggest frustration with Xoxoday today?</div>
+        <div class="research-q-why">Surfaces product/support gaps. Also reveals what to emphasize or remove from messaging.</div>
+      </div>
+      <div class="research-q rv">
+        <div class="research-q-num">Question 5</div>
+        <div class="research-q-text">How would you describe Xoxoday to someone else in your industry?</div>
+        <div class="research-q-why">Shows if our positioning is sticking. If they say "loyalty platform," that's a miss. If they say "the platform that makes customers come back," that's a hit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap">
+    <div class="sec-label">
+      <div class="sec-num">06</div>
+      <div class="sec-title">First 30 Days</div>
+    </div>
+    <h2 class="part-h" id="30day">Priority action items, not strategy</h2>
+
+    <div style="margin-top:32px;">
+      <div class="priority-item rv">
+        <div class="priority-week">W1</div>
+        <div>
+          <div class="priority-title">Competitive positioning audit vs. Smile.io</div>
+          <div class="priority-desc">Review their messaging, sales decks, case studies. Find gaps. Output: positioning matrix.</div>
+        </div>
+      </div>
+
+      <div class="priority-item rv">
+        <div class="priority-week">W1</div>
+        <div>
+          <div class="priority-title">Customer research calls</div>
+          <div class="priority-desc">Schedule 5 calls (active, at-risk, churned). Ask the questions above. Document patterns.</div>
+        </div>
+      </div>
+
+      <div class="priority-item rv">
+        <div class="priority-week">W2</div>
+        <div>
+          <div class="priority-title">Rewrite homepage hero and product headlines</div>
+          <div class="priority-desc">Lead with outcome, not features. Get buy-in from leadership. Small win builds credibility.</div>
+        </div>
+      </div>
+
+      <div class="priority-item rv">
+        <div class="priority-week">W2</div>
+        <div>
+          <div class="priority-title">Build launch playbook for one feature</div>
+          <div class="priority-desc">End-to-end execution: messaging, assets, timeline, measurement. Shows orchestration capability.</div>
+        </div>
+      </div>
+
+      <div class="priority-item rv">
+        <div class="priority-week">W3</div>
+        <div>
+          <div class="priority-title">Create first battlecard</div>
+          <div class="priority-desc">One competitive scenario, full context. Get into sales hands immediately.</div>
+        </div>
+      </div>
+
+      <div class="priority-item rv">
+        <div class="priority-week">W3</div>
+        <div>
+          <div class="priority-title">Audit existing sales enablement</div>
+          <div class="priority-desc">Are we telling the same story everywhere? Fix top 3 inconsistencies.</div>
+        </div>
+      </div>
+
+      <div class="priority-item rv">
+        <div class="priority-week">W4</div>
+        <div>
+          <div class="priority-title">Launch feature with sales team</div>
+          <div class="priority-desc">Email, post, sales alert. Measure pilot requests, engagement, feedback.</div>
+        </div>
+      </div>
+
+      <div class="priority-item rv">
+        <div class="priority-week">W4</div>
+        <div>
+          <div class="priority-title">Compile Month 2 recommendations</div>
+          <div class="priority-desc">What messaging resonated? Biggest objection blocking deals? What should we build next?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="wrap">
+    <div class="sec-label">
+      <div class="sec-num">07</div>
+      <div class="sec-title">Other Relevant Work</div>
+    </div>
+    <h2 class="part-h" id="work">PMM work in fintech, payments, and growth</h2>
+    <p class="work-intro">I've used this same research-first, execution-focused process for payments, AI infrastructure, developer tools, and fintech. Each project involved customer research, competitive positioning, messaging audits, and launch execution.</p>
+
+    <div class="work-grid rv">
+      <div class="work-card">
+        <div class="work-tag">Fintech</div>
+        <div class="work-title">Razorpay</div>
+        <a class="work-link" href="https://bhanuexcalibur.github.io/Razorpay/" target="_blank">View →</a>
+      </div>
+      <div class="work-card">
+        <div class="work-tag">Loyalty Campaign</div>
+        <div class="work-title">Revolut</div>
+        <a class="work-link" href="https://bhanuexcalibur.github.io/Revolut-Used-Gone-Campaign/" target="_blank">View →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-i">
+    <div>
+      <div class="footer-text">
+        <strong>Bhanu Kumar</strong> (Excalibur)<br>
+        Product Marketing Manager with 4 years in B2B SaaS, fintech, developer tools, and AI. Based in Bangalore, India.
+      </div>
+    </div>
+    <div class="footer-links">
+      <a class="footer-link" href="https://linkedin.com/in/bhanuexcalibur" target="_blank" title="LinkedIn" aria-label="LinkedIn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+        </svg>
+      </a>
+      <a class="footer-link" href="mailto:bhanukumar0902@gmail.com" target="_blank" title="Email" aria-label="Email">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollPercent = (scrollTop / docHeight) * 100;
+  document.querySelector('.pbar').style.width = scrollPercent + '%';
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+    }
+  });
+}, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -100px 0px'
+});
+
+document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+
+const hamburger = document.querySelector('.hbg');
+const mobMenu = document.querySelector('.mob-menu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobMenu.classList.toggle('open');
+});
+
+const navLinks = document.querySelectorAll('.nav-links a');
+navLinks.forEach(link => {
+  const cloned = link.cloneNode(true);
+  mobMenu.appendChild(cloned);
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+      hamburger.classList.remove('open');
+      mobMenu.classList.remove('open');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
